@@ -3,7 +3,6 @@ from datetime import datetime
 
 DEGREE_SYMBOL = u"\N{DEGREE SIGN}C"
 
-
 def format_temperature(temp):
     """Takes a temperature and returns it in string format with the degrees
         and Celcius symbols.
@@ -57,8 +56,10 @@ def load_data_from_csv(csv_file):
     Returns:
         A list of lists, where each sublist is a (non-empty) line in the csv file.
     """
-    pass
-
+    with open(csv_file, 'r') as file:
+        reader = csv.reader(file)
+        print(reader)
+print(load_data_from_csv("tests\data\example_one.csv"))
 
 def find_min(weather_data):
     """Calculates the minimum value in a list of numbers.
